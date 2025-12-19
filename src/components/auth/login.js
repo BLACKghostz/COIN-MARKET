@@ -1,74 +1,92 @@
-import React, { useState } from 'react';
-import { useNavigate} from 'react-router-dom';
-import axios from 'axios';
-import '../../App.css';
+import React, { useState, useContext } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
+import "../../App.css";
+import { AuthContext } from "../../context/Authcontext";
 
-function Log (){
 
-    const[email ,Setemail] = useState();
-    const[password,Setpassword] = useState();
-    const[error,Seterror] = useState();
-    const navigate = useNavigate();
+function Log() {
+  const { login } = useContext(AuthContext);
+  const navigate = useNavigate();
 
-    function login(event){
-        event.preventDefault();
-        var user = {
-            email: email,
-            password: password,
-        };
-        axios.post('',user).then(response=>{
-            Seterror('');
-            navigate('/posts');
-        })
-        .catch(error => {
-            if (error.response && error.response.data && error.response.data.errors) {
-                Seterror(Object.values(error.response.data.errors).join(' '));
-            } else {
-                Seterror('Failed to connect to the API or unexpected error');
-            }
-        });
-    }
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
-    return(
-        <div>
-      <div className="register-container">
-        <h2>Login</h2>
-        <form>
-          <div className="form-group">
-            <label htmlFor="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              onInput={(event)=>Setemail(event.target.value)}
-              placeholder="Enter your email"
-            />
-          </div>
-          <div className="form-group">
-            <label htmlFor="password">Password</label>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              onInput={(event)=>Setpassword(event.target.value)}
-              placeholder="Enter your password"
-            />
-          </div>
-          <button type="submit" className="register-btn" onClick={login}>
-            Login
-          </button>
-        </form>
-        <button
-          className="home-button"
-          onClick={() => (window.location.href = "/")}
-        >
-          Home
+  const handleLogin = (event) => {
+    event.preventDefault();
+
+    axios
+      .post("http://127.0.0.1:8000/apiLogin", {
+        email,
+        password,
+        
+          
+      })
+      .then((res) => {
+        /*
+          Expected response:
+          {
+            token: "...",
+            user: { id, username, email }
+          }
+        */
+        login(res.data.user); // Context
+        localStorage.setItem("token", res.data.token);
+        navigate("/posts");
+      })
+      .catch((err) => {
+        if (err.response?.data?.errors) {
+          setError(Object.values(err.response.data.errors).join(" "));
+        } else {
+          setError("Invalid email or password");
+        }
+      });
+  };
+
+  return (
+    <div className="register-container">
+      <h2>Login</h2>
+
+      <form onSubmit={handleLogin}>
+        <div className="form-group">
+          <label>Email</label>
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+
+        <div className="form-group">
+          <label>Password</label>
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+
+        {error && <p className="error">{error}</p>}
+
+        <button type="submit" className="register-btn">
+          Login
         </button>
-        <p>
-          Don't have an account? <a href="/signup">Signup</a>
-        </p>
-      </div>
+      </form>
+
+      <button className="home-button" onClick={() => navigate("/")}>
+        Home
+      </button>
+
+      <p>
+        Don't have an account? <a href="/signup">Signup</a>
+      </p>
     </div>
-  );   
+  );
 }
+
 export default Log;

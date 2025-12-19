@@ -6,7 +6,7 @@ import '../../App.css';
 
 function Hub(){
 
-    const[name , Setname] = useState();
+    const[user1 , Setuser1] = useState();
     const[email , Setemail] = useState();
     const[password , Setpassword] = useState();
     const[confirmpassword , Setconfirmpassword] = useState();
@@ -21,13 +21,13 @@ function Hub(){
         }
 
         var user = {
-        name  : name,
+        user1 : user1,
         email : email,
         password : password,
         confirmpassword : confirmpassword
         };
 
-        axios.post('http://127.0.0.1:8000/apiSignup',user).then(response=>{
+        axios.post("http://127.0.0.1:8000/apiSignup", user).then(response=>{
             Seterror('');
             navigate('/login');
         })
@@ -53,7 +53,7 @@ function Hub(){
               type="text"
               id="username"
               name="username"
-              onInput={(event)=>Setname(event.target.value)}
+              onInput={(event)=>Setuser1(event.target.value)}
               placeholder="Enter your username"
             />
           </div>
