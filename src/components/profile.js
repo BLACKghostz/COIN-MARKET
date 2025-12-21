@@ -1,18 +1,26 @@
-import { useContext } from "react";
-import { AuthContext } from "./context/AuthContext";
+import { useContext } from "react"; 
+import { AuthContext } from "../context/Authcontext";
 
 function Profile() {
   const { user, logout } = useContext(AuthContext);
 
-  return (
-    <div>
-      <h2>Profile</h2>
-      <p>Username: {user.username}</p>
-      <p>Email: {user.email}</p>
+  if (!user) {
+    return <p style={{ textAlign: "center" }}>Loading profile...</p>;
+  }
 
-      <button onClick={logout}>Logout</button>
+  return (
+    <div className="profile-container">
+      <h2>Profile</h2>
+
+      <div className="profile-card">
+        <p><strong>Username:</strong> {user.username}</p>
+        <p><strong>Email:</strong> {user.email}</p>
+
+        <button onClick={logout} className="logout-btn">
+          Logout
+        </button>
+      </div>
     </div>
   );
 }
-
 export default Profile;

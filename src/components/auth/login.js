@@ -16,32 +16,32 @@ function Log() {
   const handleLogin = (event) => {
     event.preventDefault();
 
-    axios
-      .post("http://127.0.0.1:8000/apiLogin", {
+    /*axios
+      .post("", {
         email,
         password,
         
           
       })
-      .then((res) => {
-        /*
-          Expected response:
-          {
-            token: "...",
-            user: { id, username, email }
-          }
-        */
-        login(res.data.user); // Context
-        localStorage.setItem("token", res.data.token);
-        navigate("/posts");
-      })
+      .then((res) => {*/
+        const fakeUser = {
+          id: 1,
+          username: "abhiraj",
+          email: "abhirajb519@gmail.com",
+        };
+    
+
+        login(fakeUser); // Context
+        localStorage.setItem("token", "fake-token");
+        navigate("/profile");
+     /*})
       .catch((err) => {
         if (err.response?.data?.errors) {
           setError(Object.values(err.response.data.errors).join(" "));
         } else {
           setError("Invalid email or password");
         }
-      });
+      });*/
   };
 
   return (
