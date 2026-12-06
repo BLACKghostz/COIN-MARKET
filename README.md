@@ -42,6 +42,7 @@ This project focuses mainly on **frontend logic, user interaction, and state man
 ## 🛠 Tech Stack
 
 - React
+- Django REST Framework
 - JavaScript (ES6+)
 - HTML5
 - CSS3
@@ -52,9 +53,19 @@ This project focuses mainly on **frontend logic, user interaction, and state man
 ## 📦 Project Status
 
 - ✅ Frontend: Completed  
-- ⏳ Backend: To be added  
+- ✅ Backend: Added under `backend/`
 
-Backend integration (API, authentication, database) will be implemented in future updates.
+## 🐍 Backend Setup
+
+The Django API is in the `backend/` directory. Install its dependencies, then run migrations and start the development server:
+
+```bash
+pip install -r backend/requirements.txt
+python backend/manage.py migrate
+python backend/manage.py runserver
+```
+
+The backend currently expects a local MySQL database named `crypto_db` on port `3306`. Set `DJANGO_SECRET_KEY` in the environment for deployments; the built-in development key is not for production.
 
 ---
 
@@ -83,7 +94,7 @@ Backend integration (API, authentication, database) will be implemented in futur
 
 ## 🔮 Future Improvements
 
-- Backend integration (API & database)
+- Production deployment configuration
 - Real-time updates
 - Better UI/UX
 - User profile management

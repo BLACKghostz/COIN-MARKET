@@ -8,6 +8,12 @@
 # testing
 /coverage
 
+# Python backend
+__pycache__/
+*.py[cod]
+backend/db.sqlite3
+backend/.env
+
 # production
 /build
 
