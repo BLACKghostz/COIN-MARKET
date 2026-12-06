@@ -16,32 +16,25 @@ function Log() {
   const handleLogin = (event) => {
     event.preventDefault();
 
-    /*axios
-      .post("", {
+    axios
+      .post("http://127.0.0.1:8000/login/", {
         email,
         password,
-        
-          
       })
-      .then((res) => {*/
-        const fakeUser = {
-          id: 1,
-          username: "abhiraj",
-          email: "abhirajb519@gmail.com",
-        };
-    
-
-        login(fakeUser); // Context
+      .then((res) => {
+        login(res.data); // Context (real user from Django)
         localStorage.setItem("token", "fake-token");
         navigate("/profile");
-     /*})
+      })
       .catch((err) => {
-        if (err.response?.data?.errors) {
+        if (err.response?.data?.error) {
+          setError(err.response.data.error);
+        } else if (err.response?.data?.errors) {
           setError(Object.values(err.response.data.errors).join(" "));
         } else {
           setError("Invalid email or password");
         }
-      });*/
+      });
   };
 
   return (

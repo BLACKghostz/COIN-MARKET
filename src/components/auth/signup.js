@@ -21,19 +21,18 @@ function Hub(){
         }
 
         var user = {
-        user1 : user1,
+        username : user1,
         email : email,
-        password : password,
-        confirmpassword : confirmpassword
+        password : password
         };
 
-        axios.post("http://127.0.0.1:8000/apiSignup", user).then(response=>{
+        axios.post("http://127.0.0.1:8000/signup/", user).then(response=>{
             Seterror('');
             navigate('/login');
         })
         .catch(error => {
-            if (error.response && error.response.data && error.response.data.errors) {
-                Seterror(Object.values(error.response.data.errors).join(' '));
+            if (error.response && error.response.data) {
+                Seterror(Object.values(error.response.data).flat().join(' '));
             } else {
                 Seterror('Failed to connect to the API or unexpected error');
             }
